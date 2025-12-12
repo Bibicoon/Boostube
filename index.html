@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boostube</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="app-container">
+        
+        <header>
+            <div class="logo">Boostube</div>
+            
+            <div class="nav-right">
+                <nav class="nav-icons">
+                    <div class="nav-item" onclick="showPage('home')" title="Accueil">
+                        <i class="fas fa-home"></i>
+                        <span>Accueil</span>
+                    </div>
+                    <div class="nav-item" onclick="showPage('tools')" title="Outils">
+                        <i class="fas fa-toolbox"></i>
+                        <span>Outils</span>
+                    </div>
+                    <div class="nav-item active-nav" onclick="showPage('projects')" title="Projets">
+                        <i class="fas fa-clapperboard"></i>
+                        <span>Projets</span>
+                    </div>
+                </nav>
+
+                <div class="profile-section">
+                    <span id="user-display">Espace Créateur</span>
+                    <div class="avatar"><i class="fas fa-rocket"></i></div>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <section id="home-view" class="page-view">
+                <div class="hero">
+                    <h1>Bienvenue sur Boostube !</h1>
+                    <p>La plateforme ultime pour optimiser ta chaîne.</p>
+                    <button class="cta-btn" onclick="showPage('tools')">Accéder aux outils</button>
+                </div>
+            </section>
+
+            <section id="tools-view" class="page-view">
+                <h2 class="section-title">Tes Outils</h2>
+                <div class="tools-grid">
+                    
+                    <a href="https://viral-spark-7e5bedfe.base44.app" target="_blank" class="tool-card">
+                        <div class="tool-icon-box brain-style">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h3>Brainstormer</h3>
+                        <p>Trouve tes prochaines idées de vidéos VIRALES.</p>
+                        <span class="tool-cta">Lancer</span>
+                    </a>
+
+                    <a href="https://chromewebstore.google.com/detail/prevyou-%E2%80%94-youtube-thumbna/lnkbdmjocdiomabiedmflmgikjlifham?hl=fr" target="_blank" class="tool-card">
+                        <div class="tool-icon-box image-style">
+                            <i class="fas fa-image"></i>
+                        </div>
+                        <h3>PrevYou</h3>
+                        <p>Optimise tes miniatures.</p>
+                        <span class="tool-cta">Lancer</span>
+                    </a>
+
+                    <a href="https://you-tube-stats-analyzer-cc69814b.base44.app" target="_blank" class="tool-card">
+                        <div class="tool-icon-box chart-style">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>Stats Analyzer</h3>
+                        <p>Vérifie les stats de ta vidéo.</p>
+                        <span class="tool-cta">Lancer</span>
+                    </a>
+
+                    <a href="https://cube-secret-49261c8e.base44.app" target="_blank" class="tool-card">
+                        <div class="tool-icon-box cube-style">
+                            <i class="fas fa-cube"></i>
+                        </div>
+                        <h3>Cube Secret</h3>
+                        <p>Prends des notes rapidement.</p>
+                        <span class="tool-cta">Lancer</span>
+                    </a>
+
+                    <a href="https://ytlarge.com/fr/data-viewer" target="_blank" class="tool-card">
+                        <div class="tool-icon-box search-style">
+                            <i class="fas fa-microscope"></i>
+                        </div>
+                        <h3>Video Analyzer</h3>
+                        <p>Vérifie TOUT les détails d'une vidéo.</p>
+                        <span class="tool-cta">Lancer</span>
+                    </a>
+
+                </div>
+            </section>
+
+            <section id="projects-view" class="page-view active">
+                <div class="projects-header-container">
+                    <div>
+                        <h2 class="section-title">Mes Projets</h2>
+                        <p class="section-subtitle">Organise tes futures vidéos.</p>
+                    </div>
+                    <button class="create-btn" onclick="showPage('create-project')">
+                        <i class="fas fa-plus"></i> Nouveau Projet
+                    </button>
+                </div>
+                
+                <div id="projects-grid" class="projects-grid">
+                    </div>
+            </section>
+
+            <section id="create-project-view" class="page-view">
+                <div class="create-project-header">
+                    <button class="back-btn" onclick="showPage('projects')">
+                        <i class="fas fa-arrow-left"></i> Retour
+                    </button>
+                    <h2 class="section-title">Créer un projet</h2>
+                </div>
+
+                <div class="form-container project-form">
+                    <div class="form-group">
+                        <label for="proj-title">Titre <span class="required">*</span></label>
+                        <input type="text" id="proj-title" placeholder="Titre de la vidéo...">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Miniature <span class="required">*</span></label>
+                        <div class="file-upload-container">
+                            <input type="file" id="proj-thumb-input" accept="image/*" hidden>
+                            <label for="proj-thumb-input" class="file-upload-label" id="upload-label">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <span>Importer une miniature</span>
+                                <p class="file-info">JPG, PNG (Max 2Mo)</p>
+                            </label>
+                            <div id="preview-container" class="hidden">
+                                <img id="thumb-preview" src="" alt="Aperçu">
+                                <button class="remove-thumb-btn" onclick="removeThumbnail()">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="proj-desc">Description / Notes</label>
+                        <textarea id="proj-desc" rows="6" placeholder="Idées de script, tags..."></textarea>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button class="cancel-btn" onclick="showPage('projects')">Annuler</button>
+                        <button class="save-btn" onclick="saveProject()">
+                            <i class="fas fa-save"></i> Sauvegarder
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
